@@ -1,212 +1,762 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Dashboard (Vb)</title>  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Myles Admin Dashboard</title>
 
-    body {
-      background: #0f1115;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      color: white;
-    }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
 
-    .card {
-      width: 100%;
-      max-width: 500px;
-      background: #171a21;
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 20px;
-      padding: 30px;
-      box-shadow: 0 0 40px rgba(0,0,0,0.35);
-    }
+:root {
+  --navy: #03206B;
+  --blue: #001E74;
+  --cream: #F8F0E6;
+  --text: #102C79;
+  --muted: #66769F;
+  --green: #17865B;
+}
 
-    h1 {
-      font-size: 28px;
-      margin-bottom: 10px;
-    }
+body {
+  min-height: 100vh;
+  background: var(--navy);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 22px;
+  color: var(--text);
+}
 
-    p {
-      color: #b8b8b8;
-      margin-bottom: 25px;
-      line-height: 1.5;
-    }
+.dashboard {
+  width: 100%;
+  max-width: 460px;
+  background: var(--cream);
+  border-radius: 28px;
+  padding: 27px 23px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+  overflow: hidden;
+}
 
-    label {
-      display: block;
-      margin-bottom: 10px;
-      font-size: 14px;
-      font-weight: bold;
-    }
+/* HEADER */
 
-    input {
-      width: 100%;
-      padding: 16px;
-      border-radius: 12px;
-      border: none;
-      outline: none;
-      background: #0f1115;
-      color: white;
-      font-size: 15px;
-      border: 1px solid rgba(255,255,255,0.08);
-      margin-bottom: 20px;
-    }
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
 
-    button {
-      width: 100%;
-      padding: 18px;
-      border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg,#F2C313,#FFD84D);
-      color: black;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.3s ease;
-    }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
 
-    button:hover {
-      transform: translateY(-2px);
-    }
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 14px;
+  background: var(--navy);
+  color: var(--cream);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 25px;
+  font-weight: 900;
+}
 
-    .status {
-      margin-top: 18px;
-      font-size: 14px;
-      color: #9ddf9d;
-    }
+.brand-name {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--navy);
+}
 
-    .small {
-      margin-top: 20px;
-      font-size: 13px;
-      color: #8f8f8f;
-      line-height: 1.6;
-    }
+.brand-sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+  letter-spacing: 1px;
+}
 
-    code {
-      background: rgba(255,255,255,0.06);
-      padding: 2px 6px;
-      border-radius: 5px;
-    }
-  </style></head>
-<body>  <div class="card"><h1>Gifted Dashboard</h1>
+.admin-badge {
+  background: #E5EBDD;
+  color: #28774D;
+  padding: 8px 11px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+}
 
-<p>
-  Update your WhatsApp CTA link here
-</p>
+/* HEADING */
 
-<label>WhatsApp Link</label>
+.heading {
+  margin-bottom: 27px;
+}
 
-<input
-  type="text"
-  id="linkInput"
-  placeholder="https://wa.me/234xxxxxxxxxx"
-/>
+.heading h1 {
+  font-size: 31px;
+  line-height: 1.15;
+  letter-spacing: -1.2px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 11px;
+}
 
-<button id="saveBtn">
-  Save Link
-</button>
+.heading p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
 
-<div class="status" id="status"></div>
+/* SETTINGS CARD */
 
+.settings-card {
+  background: #FFF9F1;
+  border: 1px solid rgba(3,32,107,0.09);
+  border-radius: 21px;
+  padding: 19px;
+  margin-bottom: 20px;
+}
 
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 19px;
+}
 
-  </div>  <script>
+.section-icon {
+  width: 43px;
+  height: 43px;
+  background: var(--navy);
+  border-radius: 13px;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 
-    // =============================
-    // CONFIGURATION
-    // =============================
+.section-icon svg {
+  width: 21px;
+  height: 21px;
+}
 
-    const GITHUB_USERNAME = 'bizmedia1';
+.section-heading h3 {
+  font-size: 15px;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.section-heading span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* CONNECTION STATUS */
+
+.connection {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--cream);
+  border-radius: 13px;
+  padding: 14px;
+  margin-bottom: 19px;
+}
+
+.connection-label {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.connection-state {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: #24A66A;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(36,166,106,0.12);
+}
+
+/* TOGGLE */
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 0;
+}
+
+.toggle-info h3 {
+  font-size: 14px;
+  color: var(--navy);
+  margin-bottom: 5px;
+}
+
+.toggle-info p {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.toggle {
+  width: 53px;
+  height: 29px;
+  background: #D5D5D5;
+  border: none;
+  border-radius: 30px;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: 0.25s;
+}
+
+.toggle::after {
+  content: "";
+  width: 21px;
+  height: 21px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  transition: 0.25s;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+
+.toggle.active {
+  background: var(--navy);
+}
+
+.toggle.active::after {
+  left: 28px;
+}
+
+/* EDIT AREA */
+
+.edit-area {
+  display: none;
+  margin-top: 21px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(3,32,107,0.12);
+  animation: slideDown 0.25s ease;
+}
+
+.edit-area.open {
+  display: block;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+input {
+  width: 100%;
+  padding: 16px 14px;
+  border-radius: 12px;
+  border: 1px solid #E1D8CD;
+  background: var(--cream);
+  color: var(--navy);
+  outline: none;
+  font-size: 14px;
+  margin-bottom: 16px;
+  transition: 0.2s;
+}
+
+input:focus {
+  border-color: var(--navy);
+  box-shadow: 0 0 0 3px rgba(3,32,107,0.08);
+}
+
+input::placeholder {
+  color: #A4A9B6;
+}
+
+/* SAVE BUTTON */
+
+.save-btn {
+  width: 100%;
+  border: none;
+  border-radius: 13px;
+  padding: 17px;
+  background: var(--navy);
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.save-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.save-btn:active {
+  transform: scale(0.98);
+}
+
+.save-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* STATUS MESSAGE */
+
+.status {
+  display: none;
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 11px;
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+
+.status.show {
+  display: block;
+}
+
+.status.success {
+  background: #E3F2E8;
+  color: #207449;
+}
+
+.status.error {
+  background: #FBE6E3;
+  color: #B43B32;
+}
+
+.status.loading {
+  background: #E5EAF6;
+  color: var(--navy);
+}
+
+/* FOOTER */
+
+.footer {
+  text-align: center;
+  padding: 8px 5px 2px;
+}
+
+.footer-line {
+  height: 1px;
+  background: rgba(3,32,107,0.12);
+  margin-bottom: 17px;
+}
+
+.footer p {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.footer strong {
+  color: var(--navy);
+}
+
+/* FLOATING WHATSAPP BUTTON */
+
+.floating-chat {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 6px 22px rgba(0,0,0,0.25);
+  border: 2px solid rgba(255,255,255,0.8);
+  z-index: 9999;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.floating-chat svg {
+  width: 27px;
+  height: 27px;
+}
+
+.floating-chat:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.floating-chat:active {
+  transform: scale(0.93);
+}
+
+@media (max-width: 380px) {
+  .dashboard {
+    padding: 22px 17px;
+  }
+
+  .heading h1 {
+    font-size: 28px;
+  }
+
+  .settings-card {
+    padding: 15px;
+  }
+
+  .floating-chat {
+    right: 17px;
+    bottom: 18px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+  <!-- HEADER -->
+
+  <div class="top">
+
+    <div class="brand">
+
+      <div class="brand-icon">M</div>
+
+      <div>
+        <div class="brand-name">Myles</div>
+        <div class="brand-sub">CONTROL CENTER</div>
+      </div>
+
+    </div>
+
+    <div class="admin-badge">ADMIN PANEL</div>
+
+  </div>
+
+  <!-- INTRO -->
+
+  <div class="heading">
+
+    <h1>Manage Your<br>WhatsApp Link.</h1>
+
+    <p>
+      Keep your community connected. Update your WhatsApp
+      destination whenever you need to.
+    </p>
+
+  </div>
+
+  <!-- SETTINGS -->
+
+  <div class="settings-card">
+
+    <div class="section-heading">
+
+      <div class="section-icon">
+
+        <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+
+          <path d="M7 17 17 7"/>
+          <path d="M7 7h10v10"/>
+
+        </svg>
+
+      </div>
+
+      <div>
+        <h3>WhatsApp Settings</h3>
+        <span>Community connection settings</span>
+      </div>
+
+    </div>
+
+    <!-- CONNECTION STATUS -->
+
+    <div class="connection">
+
+      <div class="connection-label">Dashboard Status</div>
+
+      <div class="connection-state">
+        <span class="dot"></span>
+        Active
+      </div>
+
+    </div>
+
+    <!-- EDIT TOGGLE -->
+
+    <div class="toggle-row">
+
+      <div class="toggle-info">
+        <h3>Update WhatsApp Link</h3>
+        <p>Switch on to edit your destination link</p>
+      </div>
+
+      <button
+        type="button"
+        class="toggle"
+        id="editToggle"
+        aria-label="Toggle link editor"
+        aria-expanded="false"
+      ></button>
+
+    </div>
+
+    <!-- EDIT AREA -->
+
+    <div class="edit-area" id="editArea">
+
+      <label for="linkInput">New WhatsApp Link</label>
+
+      <input
+        type="text"
+        id="linkInput"
+        placeholder="https://wa.me/234xxxxxxxxxx"
+        autocomplete="off"
+      />
+
+      <button class="save-btn" id="saveBtn">
+
+        <svg viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+
+          <path d="m5 12 4 4L19 6"/>
+
+        </svg>
+
+        Save New Link
+
+      </button>
+
+      <div class="status" id="status"></div>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+
+  <div class="footer">
+
+    <div class="footer-line"></div>
+
+    <p>
+      Secure settings management<br>
+      <strong>Myles Admin Dashboard</strong>
+    </p>
+
+  </div>
+
+</div>
+
+<!-- FLOATING WHATSAPP CHAT BUTTON -->
+
+<a
+  href="https://wa.me/2349073804974"
+  target="_blank"
+  rel="noopener noreferrer"
+  class="floating-chat"
+  aria-label="Chat on WhatsApp"
+  title="Chat on WhatsApp"
+>
+
+  <svg viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round">
+
+    <path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.7a8.5 8.5 0 1 1 16.3-3.8Z"/>
+
+    <path d="M8.5 8.5c.4 2.5 2.5 4.6 5 5"/>
+    <path d="m8.5 8.5 1.2-.7"/>
+    <path d="m13.5 13.5.7-1.2"/>
+
+  </svg>
+
+</a>
+
+<script>
+
+// =============================
+// CONFIGURATION
+// =============================
+
+const GITHUB_USERNAME = 'bizmedia1';
 const REPO_NAME = 'gifed-channel';
-    const FILE_PATH = 'config.json';
+const FILE_PATH = 'config.json';
 
-    // IMPORTANT:
-    // Create a GitHub token later and paste it below
-    
-    // =============================
-    // LOAD CURRENT LINK
-    // =============================
+// =============================
+// ELEMENTS
+// =============================
 
-    async function loadCurrentLink() {
+const linkInput = document.getElementById('linkInput');
+const saveBtn = document.getElementById('saveBtn');
+const status = document.getElementById('status');
+const editToggle = document.getElementById('editToggle');
+const editArea = document.getElementById('editArea');
 
-      try {
+// =============================
+// UPDATE LINK TOGGLE
+// =============================
 
-        const response = await fetch(
-          `https://raw.githubusercontent.com/${GITHUB_USERNAME}/${REPO_NAME}/main/config.json`
-        );
+editToggle.addEventListener('click', () => {
 
-        const data = await response.json();
+  const isOpen = editArea.classList.toggle('open');
 
-        document.getElementById('linkInput').value = data.whatsapp;
+  editToggle.classList.toggle('active', isOpen);
 
-      } catch (error) {
+  editToggle.setAttribute(
+    'aria-expanded',
+    String(isOpen)
+  );
 
-        console.log(error);
-
-      }
-
-    }
-
-    loadCurrentLink();
-
-    // =============================
-    // SAVE NEW LINK
-    // =============================
-
-    document.getElementById('saveBtn').addEventListener('click', async () => {
-
-      const status = document.getElementById('status');
-      const newLink = document.getElementById('linkInput').value.trim();
-
-      if (!newLink) {
-        status.innerText = 'Please enter a valid link';
-        return;
-      }
-
-      status.innerText = 'Updating...';
-
-      try {
-
-        const update = await fetch('/api/update', {
-  method: 'POST',
-  headers: {
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({
-    whatsapp: newLink
-  })
 });
 
-const result = await update.json();
+// =============================
+// LOAD CURRENT LINK
+// =============================
 
-if (update.ok) {
+async function loadCurrentLink() {
 
-  status.innerText = 'Link updated successfully';
+  try {
 
-} else {
+    const response = await fetch(
+      `https://raw.githubusercontent.com/${GITHUB_USERNAME}/${REPO_NAME}/main/config.json`
+    );
 
-  status.innerText =
-    'Error: ' + (result.message || 'Update failed');
+    const data = await response.json();
+
+    document.getElementById('linkInput').value = data.whatsapp;
+
+  } catch (error) {
+
+    console.log(error);
+
+  }
 
 }
 
-      } catch (error) {
+loadCurrentLink();
 
-        console.log(error);
-        status.innerText = 'Something went wrong';
+// =============================
+// SAVE NEW LINK
+// =============================
 
-      }
+saveBtn.addEventListener('click', async () => {
+
+  const newLink = linkInput.value.trim();
+
+  if (!newLink) {
+
+    status.className = 'status show error';
+    status.innerText = 'Please enter a valid link';
+
+    return;
+
+  }
+
+  status.className = 'status show loading';
+  status.innerText = 'Updating your WhatsApp link...';
+
+  saveBtn.disabled = true;
+  saveBtn.innerHTML = 'Updating...';
+
+  try {
+
+    const update = await fetch('/api/update', {
+
+      method: 'POST',
+
+      headers: {
+        'Content-Type': 'application/json'
+      },
+
+      body: JSON.stringify({
+        whatsapp: newLink
+      })
 
     });
 
-  </script></body>
+    const result = await update.json();
+
+    if (update.ok) {
+
+      status.className = 'status show success';
+      status.innerText = 'WhatsApp link updated successfully!';
+
+    } else {
+
+      status.className = 'status show error';
+
+      status.innerText =
+        'Error: ' + (result.message || 'Update failed');
+
+    }
+
+  } catch (error) {
+
+    console.log(error);
+
+    status.className = 'status show error';
+    status.innerText = 'Something went wrong. Please try again.';
+
+  } finally {
+
+    saveBtn.disabled = false;
+
+    saveBtn.innerHTML = `
+      <svg viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2.5"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="m5 12 4 4L19 6"/>
+      </svg>
+      Save New Link
+    `;
+
+  }
+
+});
+
+</script>
+
+</body>
 </html>
