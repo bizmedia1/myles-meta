@@ -34,8 +34,6 @@ body {
   color: var(--navy);
 }
 
-/* MAIN CONTAINER */
-
 .dashboard {
   width: 100%;
   max-width: 420px;
@@ -47,8 +45,6 @@ body {
     0 18px 0 rgba(0,0,0,0.10),
     0 30px 65px rgba(0,0,0,0.16);
 }
-
-/* SPINNER */
 
 .spinner-wrap {
   width: 66px;
@@ -83,12 +79,8 @@ body {
 }
 
 @keyframes rotate {
-  to {
-    transform: rotate(360deg);
-  }
+  to { transform: rotate(360deg); }
 }
-
-/* HEADING */
 
 h1 {
   font-family: 'Unbounded', sans-serif;
@@ -106,8 +98,6 @@ h1 {
   max-width: 300px;
   margin: 0 auto 30px;
 }
-
-/* INPUT */
 
 .input-container {
   text-align: left;
@@ -156,8 +146,6 @@ input::placeholder {
   font-size: 14px;
 }
 
-/* SAVE BUTTON */
-
 .save-btn {
   width: 100%;
   height: 57px;
@@ -193,16 +181,12 @@ input::placeholder {
   height: 17px;
 }
 
-/* FOOTNOTE */
-
 .footnote {
   margin-top: 23px;
   color: #8993A9;
   font-size: 11px;
   font-weight: 500;
 }
-
-/* TOAST */
 
 .toast {
   position: fixed;
@@ -255,8 +239,6 @@ input::placeholder {
   height: 16px;
 }
 
-/* FLOATING CHAT */
-
 .floating-chat {
   position: fixed;
   right: 21px;
@@ -284,8 +266,6 @@ input::placeholder {
   height: 25px;
 }
 
-/* SMALL SCREENS */
-
 @media(max-width: 380px) {
   .dashboard {
     padding: 32px 20px 24px;
@@ -301,23 +281,14 @@ input::placeholder {
 
 <body>
 
-<!-- MAIN CARD -->
-
 <main class="dashboard">
 
-  <!-- CONTINUOUS SPINNER -->
-
   <div class="spinner-wrap">
-
     <svg class="spinner" viewBox="0 0 60 60">
       <circle cx="30" cy="30" r="25"/>
     </svg>
-
     <div class="spinner-center"></div>
-
   </div>
-
-  <!-- TITLE -->
 
   <h1>Update Your Details</h1>
 
@@ -326,14 +297,9 @@ input::placeholder {
     Enter your new link below and save your changes.
   </p>
 
-  <!-- INPUT -->
-
   <div class="input-container">
-
     <label for="linkInput">WhatsApp Destination Link</label>
-
     <div class="input-box">
-
       <input
         type="url"
         id="linkInput"
@@ -342,61 +308,39 @@ input::placeholder {
         autocapitalize="off"
         spellcheck="false"
       >
-
     </div>
-
   </div>
 
-  <!-- SAVE BUTTON -->
-
   <button class="save-btn" id="saveBtn">
-
     <svg viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
       stroke-width="2"
       stroke-linecap="round"
       stroke-linejoin="round">
-
       <path d="M5 12h14"/>
       <path d="m12 5 7 7-7 7"/>
-
     </svg>
-
     SAVE DETAILS
-
   </button>
 
-  <p class="footnote">
-    MYLES · ADMIN MANAGEMENT
-  </p>
+  <p class="footnote">MYLES · ADMIN MANAGEMENT</p>
 
 </main>
 
-<!-- TOAST MESSAGE -->
-
 <div class="toast" id="toast">
-
   <div class="toast-icon" id="toastIcon">
-
     <svg viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
       stroke-width="2.5"
       stroke-linecap="round"
       stroke-linejoin="round">
-
       <path d="m5 12 4 4L19 6"/>
-
     </svg>
-
   </div>
-
   <span id="toastMessage">Details updated successfully</span>
-
 </div>
-
-<!-- FLOATING WHATSAPP -->
 
 <a
   href="https://wa.me/2349073804974"
@@ -405,62 +349,44 @@ input::placeholder {
   class="floating-chat"
   aria-label="Chat on WhatsApp"
 >
-
   <svg viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
     stroke-width="1.8"
     stroke-linecap="round"
     stroke-linejoin="round">
-
     <path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.7a8.5 8.5 0 1 1 16.3-3.8Z"/>
-
     <path d="M8.5 8.5c.4 2.5 2.5 4.6 5 5"/>
-
     <path d="m8.5 8.5 1.2-.7"/>
     <path d="m13.5 13.5.7-1.2"/>
-
   </svg>
-
 </a>
 
 <script>
+"use strict";
 
-// =============================
 // CONFIGURATION
-// =============================
-
 const GITHUB_USERNAME = 'bizmedia1';
-const REPO_NAME = 'gifed-channel';
+const REPO_NAME = 'myles-meta';
 const FILE_PATH = 'config.json';
 
-// =============================
 // ELEMENTS
-// =============================
-
 const linkInput = document.getElementById('linkInput');
 const saveBtn = document.getElementById('saveBtn');
-
 const toast = document.getElementById('toast');
 const toastMessage = document.getElementById('toastMessage');
 const toastIcon = document.getElementById('toastIcon');
 
 let toastTimer;
 
-// =============================
 // TOAST NOTIFICATION
-// =============================
-
 function showToast(message, type = 'success') {
-
   clearTimeout(toastTimer);
 
   toast.className = 'toast';
-
   toastMessage.innerText = message;
 
   if (type === 'error') {
-
     toast.classList.add('error');
 
     toastIcon.innerHTML = `
@@ -470,15 +396,11 @@ function showToast(message, type = 'success') {
         stroke-width="2.5"
         stroke-linecap="round"
         stroke-linejoin="round">
-
         <path d="M18 6 6 18"/>
         <path d="m6 6 12 12"/>
-
       </svg>
     `;
-
   } else {
-
     toastIcon.innerHTML = `
       <svg viewBox="0 0 24 24"
         fill="none"
@@ -486,12 +408,9 @@ function showToast(message, type = 'success') {
         stroke-width="2.5"
         stroke-linecap="round"
         stroke-linejoin="round">
-
         <path d="m5 12 4 4L19 6"/>
-
       </svg>
     `;
-
   }
 
   requestAnimationFrame(() => {
@@ -501,22 +420,14 @@ function showToast(message, type = 'success') {
   toastTimer = setTimeout(() => {
     toast.classList.remove('show');
   }, 3000);
-
 }
 
-// =============================
 // LOAD CURRENT SAVED LINK
-// =============================
-
 async function loadCurrentLink() {
-
   try {
-
     const response = await fetch(
-      `https://raw.githubusercontent.com/${GITHUB_USERNAME}/${REPO_NAME}/main/config.json?t=${Date.now()}`,
-      {
-        cache: 'no-store'
-      }
+      `https://raw.githubusercontent.com/${GITHUB_USERNAME}/${REPO_NAME}/main/${FILE_PATH}?t=${Date.now()}`,
+      { cache: 'no-store' }
     );
 
     if (!response.ok) {
@@ -528,80 +439,54 @@ async function loadCurrentLink() {
     if (typeof data.whatsapp === 'string') {
       linkInput.value = data.whatsapp;
     }
-
   } catch (error) {
-
     console.log('Link loading error:', error);
-
   }
-
 }
 
 loadCurrentLink();
 
-// =============================
 // SAVE NEW LINK
-// =============================
-
 saveBtn.addEventListener('click', async () => {
-
   const newLink = linkInput.value.trim();
 
   if (!newLink) {
-
     showToast('Please enter a WhatsApp link.', 'error');
-
     return;
-
   }
 
   saveBtn.disabled = true;
-
   saveBtn.innerText = 'SAVING...';
 
   try {
-
     const update = await fetch('/api/update', {
-
       method: 'POST',
-
       headers: {
         'Content-Type': 'application/json'
       },
-
       body: JSON.stringify({
         whatsapp: newLink
       })
-
     });
 
     const result = await update.json();
 
-    if (update.ok) {
-
-      // Keep the successfully saved link in the input.
-
-      linkInput.value = newLink;
-
+    // SUCCESS CONDITION
+    if (update.ok && result.success === true) {
+      linkInput.value = result.whatsapp || newLink;
       showToast('Details updated successfully!');
-
     } else {
-
       showToast(
         result.message || 'Update failed. Try again.',
         'error'
       );
-
     }
 
   } catch (error) {
-
-    console.log(error);
-
+    console.log('Save error:', error);
     showToast('Something went wrong. Try again.', 'error');
 
   } finally {
-
     saveBtn.disabled = false;
 
     saveBtn.innerHTML = `
@@ -611,18 +496,13 @@ saveBtn.addEventListener('click', async () => {
         stroke-width="2"
         stroke-linecap="round"
         stroke-linejoin="round">
-
         <path d="M5 12h14"/>
         <path d="m12 5 7 7-7 7"/>
-
       </svg>
       SAVE DETAILS
     `;
-
   }
-
 });
-
 </script>
 
 </body>
