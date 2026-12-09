@@ -505,7 +505,7 @@ function showToast(message, type = 'success') {
 }
 
 // =============================
-// LOAD CURRENT LINK
+// LOAD CURRENT SAVED LINK
 // =============================
 
 async function loadCurrentLink() {
@@ -513,16 +513,25 @@ async function loadCurrentLink() {
   try {
 
     const response = await fetch(
-      `https://raw.githubusercontent.com/${GITHUB_USERNAME}/${REPO_NAME}/main/config.json`
+      `https://raw.githubusercontent.com/${GITHUB_USERNAME}/${REPO_NAME}/main/config.json?t=${Date.now()}`,
+      {
+        cache: 'no-store'
+      }
     );
+
+    if (!response.ok) {
+      throw new Error('Could not load saved link');
+    }
 
     const data = await response.json();
 
-    linkInput.value = data.whatsapp;
+    if (typeof data.whatsapp === 'string') {
+      linkInput.value = data.whatsapp;
+    }
 
   } catch (error) {
 
-    console.log(error);
+    console.log('Link loading error:', error);
 
   }
 
@@ -569,6 +578,10 @@ saveBtn.addEventListener('click', async () => {
     const result = await update.json();
 
     if (update.ok) {
+
+      // Keep the successfully saved link in the input.
+
+      linkInput.value = newLink;
 
       showToast('Details updated successfully!');
 
